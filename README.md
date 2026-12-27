@@ -4,7 +4,9 @@
 
 Lunar Horizon computes the Sun and Earth in the sky from any point near the Moon's south pole, blocks them with the real terrain horizon from NASA LOLA elevation data, and turns the result into the numbers a mission planner cares about: percent of time in sunlight, the longest night, solar power, and how often Earth (and the Deep Space Network) is in view.
 
-It has two parts:
+The repo also holds [MarsMap](MarsMap/README.md), a separate Unreal project: an interactive Mars globe with a rover route planner (not built or tested in the latest cleanup).
+
+Lunar Horizon has two parts:
 
 - **A science pipeline in Python** (`tools/`) that is complete and validated against JPL Horizons to better than 0.0001°.
 - **An Unreal Engine 5.8 app** (`LunarHorizon/`) that ports the same science to C++ and is meant to show it in photoreal 3D. The C++ science core is verified against the Python pipeline. The Unreal modules haven't been compiled yet.
@@ -99,6 +101,7 @@ LunarHorizon/             Unreal Engine 5.8 project
   Source/ThirdParty/CSPICE/  NAIF CSPICE headers + macOS static library
   Content/Data/           Sites.json (21 sites) and 42 horizon masks
   Content/SPICE/          The 8 SPICE kernels the app loads
+MarsMap/                  Separate Mars globe project (tools/mars_*.py)
 dem/urls.txt              Where every LOLA DEM comes from
 docs/                     Design documents (see below)
 ```
